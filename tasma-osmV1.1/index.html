@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TASMA-OSM v1.1 · Toponymic Atlas of Sardinia</title>
+<meta name="description" content="Interactive map of the place names of Sardinia: Sardinian names, etymologies, first records, historical regions, special and military areas.">
+<link rel="icon" href="flag.jpg">
+<link rel="stylesheet" href="style.css?v=261223002103">
+</head>
+<body>
+<noscript>This map needs JavaScript. / Questa mappa ha bisogno di JavaScript.</noscript>
+<main><canvas id="map" tabindex="0" role="application" data-aria="mapAria"></canvas></main>
+<div id="tip" hidden></div>
+
+<aside id="panel">
+  <header>
+    <img src="flag.jpg" alt="" width="42" height="28">
+    <div class="title"><h1>TASMA-OSM <small>v1.1</small></h1><p data-t="subtitle"></p></div>
+    <button id="lang" data-aria="langAria"></button>
+    <button id="fold" data-aria="foldAria" aria-expanded="true"></button>
+  </header>
+  <button id="active" hidden></button>
+  <div id="body">
+    <nav role="tablist" data-aria="tabsAria">
+      <button role="tab" id="t-explore" aria-controls="p-explore" data-t="tabExplore"></button>
+      <button role="tab" id="t-layers" aria-controls="p-layers" data-t="tabLayers"></button>
+      <button role="tab" id="t-insights" aria-controls="p-insights" data-t="tabInsights"></button>
+    </nav>
+
+    <section role="tabpanel" id="p-explore" aria-labelledby="t-explore">
+      <button id="tourGo" class="btn" data-t="tourGo"></button>
+      <input type="search" id="q" autocomplete="off" data-ph="searchPh" data-aria="searchPh">
+      <div class="row2">
+        <label><span data-t="region"></span><select id="f-sub"></select></label>
+        <label><span data-t="origin"></span><select id="f-origin"></select></label>
+        <label><span data-t="theme"></span><select id="f-theme"></select></label>
+        <label><span data-t="century"></span><select id="f-cent"></select></label>
+      </div>
+      <div class="time">
+        <button id="play" data-aria="playAria">▶&#xFE0E;</button>
+        <label><span id="yearText"></span><input type="range" id="year" min="1020" max="1900" step="10" value="1900"></label>
+      </div>
+      <div class="count"><span id="count" aria-live="polite"></span><span><button id="reset" class="link" data-t="reset"></button> <button id="csv" class="link" data-t="csv"></button></span></div>
+      <div id="list"></div>
+    </section>
+
+    <section role="tabpanel" id="p-layers" aria-labelledby="t-layers">
+      <h2 data-t="background"></h2>
+      <div class="seg" id="bg"></div>
+      <h2 data-t="places"></h2>
+      <label class="ck"><input type="checkbox" id="l-places"><span data-t="showPlaces"></span></label>
+      <div class="row2">
+        <label><span data-t="labels"></span><select id="names"></select></label>
+        <label><span data-t="colourBy"></span><select id="colour"></select></label>
+      </div>
+      <div id="ramp"></div>
+      <h2 data-t="minorT"></h2>
+      <label class="ck"><input type="checkbox" id="l-minor"><span data-t="showMinor"></span></label>
+      <div id="kinds"></div>
+      <label id="pairBox" hidden><span data-t="pairT"></span><select id="pair"></select></label>
+      <div id="pairs"></div>
+      <p class="note" id="minorMsg"></p>
+      <button id="wordDel" class="link" data-t="wordDel" hidden></button>
+      <h2 data-t="grouping"></h2>
+      <label class="ck"><input type="checkbox" id="l-group"><span data-t="showGroups"></span></label>
+      <label class="ck"><input type="checkbox" id="l-cells"><span data-t="showCells"></span></label>
+      <h2 data-t="borders"></h2>
+      <label class="ck"><input type="checkbox" id="l-borders"><span data-t="showBorders"></span></label>
+      <label class="ck"><input type="checkbox" id="l-roads"><span data-t="showRoads"></span></label>
+      <label class="ck"><input type="checkbox" id="l-regions"><span data-t="showRegions"></span></label>
+      <h2 data-t="areas"></h2>
+      <label class="ck"><input type="checkbox" id="l-special"><span data-t="showSpecial"></span></label>
+      <div id="cats"></div>
+      <label class="ck"><input type="checkbox" id="l-military"><i class="sw hatch"></i><span data-t="showMilitary"></span></label>
+      <p class="note" data-t="areasNote"></p>
+      <h2 data-t="own"></h2>
+      <label class="btn"><input type="file" id="file"><span data-t="ownBtn"></span></label>
+      <button id="ownDel" class="link" data-t="ownDel" hidden></button>
+      <p class="note" id="ownMsg" data-t="ownNote"></p>
+    </section>
+
+    <section role="tabpanel" id="p-insights" aria-labelledby="t-insights">
+      <p class="note" data-t="insNote"></p>
+      <div id="charts"></div>
+    </section>
+
+    <footer>
+      <button id="linkGo" class="link" data-t="share"></button> · <button id="aboutGo" class="link" data-t="about"></button> · <a href="../tasma-osm/index.html" data-t="oldMap"></a> · <a href="../Dashboard.html" data-t="oldDash"></a> · <a href="https://github.com/amrierscuo/tasma-osmV1.0" target="_blank" rel="noopener">GitHub</a>
+    </footer>
+  </div>
+</aside>
+
+<div id="zoom"><button id="zin" data-aria="zin">+</button><button id="zout" data-aria="zout">−</button><button id="home" data-aria="home">⌂</button></div>
+<article id="card" tabindex="-1" hidden></article>
+<dialog id="shot"></dialog>
+<dialog id="about"></dialog>
+<section id="tour" data-aria="tourGo" aria-live="polite" hidden></section>
+<div id="bar"><span id="scale"></span><span id="state"></span><span id="attrib"></span></div>
+
+<script src="data/base.js?v=261223002103"></script>
+<script src="data/municipalities.js?v=261223002103"></script>
+<script src="data/places.js?v=261223002103"></script>
+<script src="data/regions.js?v=261223002103"></script>
+<script src="data/special_areas.js?v=261223002103"></script>
+<script src="data/military_osm.js?v=261223002103"></script>
+<script src="text.js?v=261223002103"></script>
+<script src="app.js?v=261223002103"></script>
+</body>
+</html>

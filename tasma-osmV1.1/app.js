@@ -144,10 +144,12 @@
   function roundLines() { ctx.lineJoin = ctx.lineCap = 'round'; }
   function screenTransform() { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   function phone() { return W <= 700; }
+  function below() { return W <= 1000 && H > 500; } // the card lies under the map, as in style.css
   function freeArea() { // the part of the map not covered by the panels
     var p = $('panel').getBoundingClientRect(), c = $('card').hidden ? $('tour').hidden ? null : $('tour').getBoundingClientRect() : $('card').getBoundingClientRect();
     if (phone()) return { l: 10, r: W - 10, t: Math.min(p.bottom + 8, H * 0.7), b: c ? Math.max(c.top - 8, p.bottom + 60) : H - 30 };
-    return { l: p.right + 10, r: c ? c.left - 10 : W - 60, t: 10, b: H - 30 };
+    var a = { l: p.right + 10, r: c && !below() ? c.left - 10 : W - 60, t: 10, b: c && below() ? c.top - 8 : H - 30 }, x = (a.l + a.r) / 2, y = (a.t + a.b) / 2;
+    a.l = Math.min(a.l, x - 30); a.r = Math.max(a.r, x + 30); a.t = Math.min(a.t, y - 30); a.b = Math.max(a.b, y + 30); return a; // never empty, or the zoom could not be computed
   }
   var anim = null;
   function fly(x, y, z) {
@@ -503,7 +505,7 @@
     if (p.kind !== 'place' && p.kind !== 'minor') return;
     ctx.font = (strong ? '700 14px' : p.kind === 'minor' ? '11.5px' : V.z >= 11 ? '600 13px' : '600 11.5px') + ' system-ui,"Segoe UI",sans-serif'; ctx.textBaseline = 'middle';
     var t = p.kind === 'minor' ? p.name : labelOf(p), w = ctx.measureText(t).width, right = [q[0] + 9, q[1] - 7, q[0] + 13 + w, q[1] + 7], left = [q[0] - 13 - w, q[1] - 7, q[0] - 9, q[1] + 7];
-    if (strong) { var end = phone() || $('card').hidden ? W : $('card').offsetLeft; if (right[2] > end - 4 && q[0] < end && left[0] > 4) { taken.push(left); right = null; } else taken.push(right); } else if (!free(right)) { if (!free(left)) return; right = null; }
+    if (strong) { var end = phone() || below() || $('card').hidden ? W : $('card').offsetLeft; if (right[2] > end - 4 && q[0] < end && left[0] > 4) { taken.push(left); right = null; } else taken.push(right); } else if (!free(right)) { if (!free(left)) return; right = null; }
     ctx.textAlign = right ? 'left' : 'right'; halo(t, q[0] + (right ? 11 : -11), q[1], p.kind === 'minor' && !strong ? '#3d4855' : undefined);
   }
   var barText = '';

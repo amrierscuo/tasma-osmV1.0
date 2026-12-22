@@ -58,7 +58,7 @@ footer { padding:4px 12px; border-top:1px solid var(--line); font-size:12px; col
 #card .find { margin:10px 0 6px; } #card .names { display:flex; flex-direction:column; } #card .names button { text-align:left; border:0; background:none; padding:7px 8px; border-radius:7px; } #card .names button:hover { background:var(--soft); }
 #card table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:13px; margin:8px 0; } #card table th:first-child { width:24%; } #card th,#card td { text-align:left; vertical-align:top; padding:6px 8px 6px 0; border-top:1px solid var(--line); overflow-wrap:anywhere; } #card tbody th { font-weight:400; color:var(--ink2); font-size:12px; } #card thead th,#card thead td { border-top:0; } #card thead button { font-size:16px; font-weight:700; line-height:1.2; text-align:left; color:var(--ink); text-decoration:none; overflow-wrap:anywhere; } #card thead button:hover { text-decoration:underline; } #card thead span { display:block; font-weight:400; color:var(--ink2); font-size:12px; } #card td small { display:block; color:var(--ink2); font-size:12px; }
 #card .dot { display:block; width:34px; height:5px; border-radius:3px; margin-bottom:6px; } #card .two { display:grid; grid-template-columns:1fr 1fr; gap:0 14px; } #card .two > div { min-width:0; } #card .two blockquote { padding-left:8px; overflow-wrap:anywhere; hyphens:auto; -webkit-hyphens:auto; }
-body.comparing #card h3 { font-size:17px; } body.comparing #card { width:min(480px,calc(100% - 392px)); }
+body.comparing #card h3 { font-size:17px; } body.comparing #card { width:min(480px,calc(100% - 590px)); }
 body.carded #tour { display:none; } #tour h3 { font-size:17px; } #tour p { margin:6px 0; font-size:13px; } #tour .level { font-weight:600; } #tour .act { display:flex; gap:8px; margin-top:12px; } #tour .act .btn { flex:1; min-height:36px; text-align:center; } #tour .next { background:var(--brand); border-color:var(--brand); color:#fff; }
 #tour .key { display:flex; gap:14px; font-size:12px; } #tour .key span { display:flex; align-items:center; gap:5px; } #tour .key i { width:12px; height:12px; border-radius:50%; } #tourGo { width:100%; margin-bottom:10px; text-align:center; }
 @media (max-width:700px) {
@@ -66,8 +66,11 @@ body.carded #tour { display:none; } #tour h3 { font-size:17px; } #tour p { margi
   #card,#tour { top:auto; bottom:calc(26px + var(--b)); left:8px; right:8px; width:auto; max-height:48%; } #zoom { bottom:calc(34px + var(--b)); right:8px; } #state { display:none; } body.carded #zoom,body.touring #zoom { display:none; } body.comparing #card { width:auto; max-height:55%; }
 }
 @media (max-width:700px),(pointer:coarse) { .ck,nav button,#active { min-height:36px; } input[type=search],select { font-size:16px; } .act a,.act .link,footer a,footer .link { padding:7px 0; } .chips button { min-height:32px; padding:4px 12px; } } /* below 16px the iPhone zooms the page when typing */
+@media (min-width:701px) and (max-width:1000px) and (min-height:501px) { /* small window or tablet: the card goes under the map */
+  #card,#tour,body.comparing #card { top:auto; bottom:calc(30px + var(--b)); left:calc(374px + var(--l)); width:auto; max-height:48%; } body.carded #zoom,body.touring #zoom { bottom:auto; top:calc(12px + var(--t)); }
+}
 @media (max-height:500px) and (min-width:701px) { /* phone held sideways */
-  #panel,#card,#tour { width:290px; max-height:calc(100% - 20px - var(--b)); top:8px; } #card,#tour { max-height:calc(100% - 36px - var(--b)); } #state { display:none; } body.carded #zoom,body.touring #zoom { right:auto; left:calc(310px + var(--l)); bottom:8px; } #panel.folded { max-height:none; } body.comparing #card { width:min(400px,calc(100% - 320px)); }
+  #panel,#card,#tour { width:290px; max-height:calc(100% - 20px - var(--b)); top:8px; } #card,#tour { max-height:calc(100% - 36px - var(--b)); } #state { display:none; } body.carded #zoom,body.touring #zoom { right:auto; left:calc(310px + var(--l)); bottom:8px; } #panel.folded { max-height:none; } body.comparing #card { width:min(400px,calc(100% - 440px)); }
 }
 @media (max-width:360px) { #bar { font-size:10px; gap:8px; } #attrib { white-space:nowrap; } }
 @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
